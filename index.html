@@ -3,54 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
+<meta name="theme-color" content="#071018">
 <title>Tony Tu | Computer Engineering Portfolio</title>
 <meta name="description" content="Computer Engineering portfolio focused on embedded systems, firmware, robotics, and hardware-software integration.">
 <style>
 :root{
-  --bg:#07111f;--bg2:#0b1728;--card:#0f1d31;--card2:#13243b;
-  --text:#f5f8ff;--muted:#9fb0c7;--line:#223753;
-  --cyan:#55d6ff;--blue:#5b7cff;--violet:#8a6cff;--green:#58e6a9;
-  --max:1160px;--nav:74px
+  --bg:#071018;--bg2:#0a141f;--panel:#0d1925;--panel2:#101e2d;
+  --text:#eef6ff;--muted:#95a7ba;--line:#1d3448;
+  --cyan:#4fd8ff;--blue:#4a86ff;--green:#67e8b1;--warn:#ffc857;
+  --max:1180px;--nav:72px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 18px)}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:
-radial-gradient(circle at 80% 0%,rgba(91,124,255,.14),transparent 30%),
-radial-gradient(circle at 10% 20%,rgba(85,214,255,.08),transparent 28%),
-linear-gradient(180deg,var(--bg),#091524 45%,#07111f);line-height:1.65}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    linear-gradient(rgba(79,216,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,216,255,.025) 1px, transparent 1px),
+    radial-gradient(circle at 80% 0%,rgba(74,134,255,.10),transparent 28%),
+    linear-gradient(180deg,var(--bg),#08121c 50%,#071018);
+  background-size:32px 32px,32px 32px,auto,auto;
+  line-height:1.62;
+}
 a{color:inherit;text-decoration:none}.wrap{width:min(92%,var(--max));margin:auto}
-nav{height:var(--nav);position:sticky;top:0;z-index:100;background:rgba(7,17,31,.78);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+nav{
+  height:var(--nav);position:sticky;top:0;z-index:100;
+  background:rgba(7,16,24,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(79,216,255,.10)
+}
 nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:900;letter-spacing:.12em;font-size:.95rem}.brand span{color:var(--cyan)}
-.navlinks{display:flex;gap:8px;align-items:center}.navlinks a{padding:9px 12px;border-radius:10px;color:var(--muted);font-weight:700;font-size:.92rem;transition:.2s}
-.navlinks a:hover,.navlinks a.active{color:#fff;background:rgba(255,255,255,.07)}
-.hero{min-height:calc(100vh - var(--nav));display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:72px 0}
-.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-weight:800;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;background:rgba(85,214,255,.04)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
-h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.98;letter-spacing:-.055em;margin:22px 0}
-.gradient{background:linear-gradient(90deg,#fff 10%,#9fdcff 55%,#a891ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(1.05rem,2vw,1.25rem);max-width:760px;color:var(--muted)}
-.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);font-weight:800;transition:.2s}
-.btn:hover{transform:translateY(-2px);border-color:#4e6d98;background:rgba(255,255,255,.07)}
-.btn.primary{background:linear-gradient(90deg,var(--blue),var(--violet));border:0}
-.hero-panel{position:relative;padding:28px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(19,36,59,.92),rgba(10,24,42,.92));border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
-.hero-panel:before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(145deg,rgba(85,214,255,.4),transparent 45%,rgba(138,108,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.panel-title{font-weight:900;margin:0 0 18px}.stack{display:flex;flex-wrap:wrap;gap:9px}.tag{padding:8px 10px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:#d8e5f5;background:rgba(255,255,255,.025)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{padding:14px 10px;text-align:center;border:1px solid var(--line);border-radius:14px;background:rgba(5,13,25,.36)}.stat strong{display:block;font-size:1.35rem}.stat span{font-size:.75rem;color:var(--muted)}
-section{padding:82px 0}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:34px}.section-label{font-size:.78rem;color:var(--cyan);font-weight:900;letter-spacing:.12em;text-transform:uppercase}.section-title{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.035em;line-height:1.08;margin:7px 0}.section-sub{color:var(--muted);max-width:720px;margin:0}
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(145deg,rgba(15,29,49,.94),rgba(11,25,43,.94));border:1px solid var(--line);border-radius:20px;padding:24px}
-.about-copy{font-size:1.04rem;color:#c7d4e6}.about-copy strong{color:#fff}.focus-list{display:grid;gap:11px}.focus{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.018)}.focus-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(85,214,255,.1);color:var(--cyan);font-weight:900}.focus b{display:block}.focus small{color:var(--muted)}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{position:relative;overflow:hidden;cursor:pointer;transition:.25s}.project:hover{transform:translateY(-5px);border-color:#41648f}.project-number{position:absolute;right:18px;top:13px;color:rgba(255,255,255,.07);font-size:3.5rem;font-weight:900}.project-top{height:150px;border-radius:14px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,rgba(85,214,255,.12),rgba(138,108,255,.14));border:1px solid rgba(255,255,255,.06)}
-.meta{font-size:.77rem;font-weight:900;letter-spacing:.07em;color:var(--cyan);text-transform:uppercase}.project h3{font-size:1.35rem;margin:8px 0}.project p{color:var(--muted);min-height:78px}.project-footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.project-footer span{font-weight:800;font-size:.9rem}.arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06)}
-.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.skill-card h3{margin:0 0 14px}.skill-card ul{margin:0;padding:0;list-style:none}.skill-card li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.055);color:#c9d6e7}.skill-card li:last-child{border-bottom:0}
-.timeline{display:grid;gap:14px}.timeline-item{display:grid;grid-template-columns:190px 1fr;gap:22px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(15,29,49,.72)}.timeline-item .role{color:var(--cyan);font-weight:900}.timeline-item h3{margin:0 0 7px}.timeline-item p{margin:0;color:var(--muted)}
-.contact-card{text-align:center;padding:46px;background:linear-gradient(145deg,rgba(91,124,255,.12),rgba(85,214,255,.07));border:1px solid #2f4c70;border-radius:24px}.contact-card h2{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}.contact-card p{color:var(--muted);max-width:720px;margin:0 auto}
-footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,7,15,.82);backdrop-filter:blur(9px)}.modal.open{display:flex}.modal-box{width:min(760px,100%);max-height:88vh;overflow:auto;background:#0c1a2c;border:1px solid #315174;border-radius:22px;padding:28px;position:relative;box-shadow:0 30px 100px rgba(0,0,0,.5)}.close{position:absolute;right:16px;top:14px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#14243a;color:white;font-size:1.2rem;cursor:pointer}.modal h2{font-size:2rem;margin:8px 0}.modal p,.modal li{color:#c3d1e2}.modal ul{padding-left:20px}.modal .stack{margin:18px 0}
+.brand{font-weight:900;letter-spacing:.14em;font-size:.92rem}.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:6px}.navlinks a{padding:9px 11px;border-radius:8px;color:var(--muted);font-weight:700;font-size:.9rem}
+.navlinks a:hover,.navlinks a.active{color:#fff;background:rgba(79,216,255,.07)}
+.hero{
+  min-height:calc(100vh - var(--nav));
+  display:grid;grid-template-columns:1.28fr .72fr;gap:46px;align-items:center;padding:74px 0
+}
+.status{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 11px;border:1px solid var(--line);border-radius:8px;
+  color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(103,232,177,.035)
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(103,232,177,.75)}
+h1{font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.055em;margin:22px 0 18px}
+.hero-accent{color:var(--cyan)}
+.lead{font-size:clamp(1.04rem,2vw,1.22rem);color:var(--muted);max-width:760px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  padding:11px 16px;border:1px solid var(--line);border-radius:8px;
+  background:#0c1925;font-weight:800;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);border-color:#3f6582;background:#102131}
+.btn.primary{background:#12334a;border-color:#245f82;color:#dff8ff}
+.terminal{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#07111a;
+  box-shadow:0 24px 70px rgba(0,0,0,.28)
+}
+.term-head{display:flex;align-items:center;gap:7px;padding:11px 13px;border-bottom:1px solid var(--line);background:#0b1722}
+.term-dot{width:9px;height:9px;border-radius:50%;background:#28445a}.term-title{margin-left:8px;color:#7f95a9;font-size:.78rem}
+.term-body{padding:22px;font-size:.9rem;color:#b8c8d7}
+.term-line{margin:7px 0}.prompt{color:var(--cyan)}.ok{color:var(--green)}.dim{color:#6f8294}
+section{padding:84px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.section-label{font-size:.75rem;color:var(--cyan);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.section-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em;line-height:1.08;margin:7px 0}
+.section-sub{color:var(--muted);max-width:720px;margin:0}
+.card{
+  background:linear-gradient(180deg,rgba(13,25,37,.96),rgba(10,20,31,.96));
+  border:1px solid var(--line);border-radius:14px;padding:24px
+}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.about-copy{font-size:1.04rem;color:#c7d3df}.about-copy strong{color:#fff}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec{
+  padding:14px;border:1px solid var(--line);border-radius:10px;background:#0a1621
+}
+.spec .k{font-size:.72rem;color:#6f8496;text-transform:uppercase;letter-spacing:.08em}
+.spec .v{font-weight:800;margin-top:4px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project{
+  position:relative;overflow:hidden;cursor:pointer;transition:.23s
+}
+.project:hover{transform:translateY(-4px);border-color:#355d7a}
+.project-index{
+  position:absolute;right:16px;top:12px;
+  font-family:"SFMono-Regular",Consolas,monospace;
+  color:rgba(255,255,255,.065);font-size:2.9rem;font-weight:900
+}
+.project-top{
+  border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:17px;background:#09141e
+}
+.diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.78rem}
+.node{
+  border:1px solid #2a4a63;background:#0d1b28;padding:8px 10px;border-radius:7px;color:#d9edf8
+}
+.arrow{color:var(--cyan);font-weight:900}
+.meta{font-size:.74rem;color:var(--cyan);font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.project h3{font-size:1.3rem;margin:8px 0}.project p{color:var(--muted);min-height:78px}
+.project-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.project-footer span{font-size:.88rem;font-weight:800}
+.case-study{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.case-box{border:1px solid var(--line);border-radius:10px;padding:15px;background:#09141e}
+.case-box h4{margin:0 0 8px;font-size:.84rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.07em}
+.case-box p,.case-box ul{margin:0;color:#c0cedb}.case-box ul{padding-left:18px}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-card h3{margin:0 0 14px}.skill-card ul{list-style:none;padding:0;margin:0}.skill-card li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);color:#c8d4df}.skill-card li:last-child{border:0}
+.timeline{display:grid;gap:13px}
+.timeline-item{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#0a1621}
+.timeline-item .role{font-family:"SFMono-Regular",Consolas,monospace;color:var(--cyan);font-weight:800}
+.timeline-item h3{margin:0 0 6px}.timeline-item p{margin:0;color:var(--muted)}
+.contact-card{text-align:center;padding:44px;border:1px solid #2b526c;border-radius:14px;background:#0b1823}
+.contact-card h2{font-size:clamp(2rem,5vw,3.3rem);margin:4px 0 12px}
+.contact-card p{color:var(--muted);max-width:720px;margin:0 auto}
+footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,7,12,.86);backdrop-filter:blur(8px)}
+.modal.open{display:flex}.modal-box{width:min(850px,100%);max-height:88vh;overflow:auto;background:#0a1621;border:1px solid #31536c;border-radius:14px;padding:28px;position:relative}
+.close{position:absolute;right:14px;top:14px;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:#0e1d2a;color:#fff;cursor:pointer}
+.modal h2{font-size:2rem;margin:7px 0}.modal p,.modal li{color:#c2cfdb}.modal ul{padding-left:19px}
+.stack{display:flex;flex-wrap:wrap;gap:8px}.tag{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:#dce8f3;font-size:.82rem;background:#0b1722}
 .mobile{display:none}
-@media(max-width:900px){.hero,.about-grid{grid-template-columns:1fr}.hero{min-height:auto;padding:65px 0}.projects{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}.timeline-item{grid-template-columns:1fr}.navlinks{display:none}.mobile{display:inline-flex}.hero-panel{margin-top:10px}}
-@media(max-width:560px){.skills-grid,.stats{grid-template-columns:1fr}.section-head{display:block}h1{font-size:3.3rem}.project p{min-height:auto}}
+@media(max-width:900px){
+  .hero,.about-grid{grid-template-columns:1fr}.hero{min-height:auto;padding:64px 0}.projects{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}.timeline-item{grid-template-columns:1fr}.navlinks{display:none}.mobile{display:inline-flex}
+}
+@media(max-width:560px){.skills-grid,.specs,.case-study{grid-template-columns:1fr}h1{font-size:3.1rem}.project p{min-height:auto}}
 </style>
 </head>
 <body>
@@ -67,46 +148,53 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <header id="home">
   <div class="wrap hero">
     <div>
-      <div class="kicker"><span class="dot"></span> Open to Summer 2027 opportunities</div>
-      <h1><span class="gradient">Building where hardware meets software.</span></h1>
-      <p class="lead">Computer Engineering student focused on embedded systems, firmware, robotics, wearable technology, and practical hardware-software integration.</p>
+      <div class="status mono"><span class="status-dot"></span> available // summer_2027</div>
+      <h1>Computer Engineering.<br><span class="hero-accent">Embedded Systems.</span><br>Robotics.</h1>
+      <p class="lead">I build systems that connect sensors, microcontrollers, software, and real-world behavior — with a focus on embedded devices, firmware, robotics, and wearable technology.</p>
       <div class="buttons">
-        <a class="btn primary" href="#projects">Explore my projects →</a>
+        <a class="btn primary" href="#projects">View Engineering Projects</a>
         <a class="btn" href="https://github.com/tuanhtuan026" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <aside class="hero-panel">
-      <h3 class="panel-title">Engineering Toolkit</h3>
-      <div class="stack">
-        <span class="tag">ESP32</span><span class="tag">Python</span><span class="tag">C / C++</span>
-        <span class="tag">Wi-Fi / Bluetooth</span><span class="tag">Sensors</span><span class="tag">Computer Vision</span>
-        <span class="tag">Robotics</span><span class="tag">Circuit Prototyping</span>
+    <div class="terminal mono">
+      <div class="term-head"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">system_profile.txt</span></div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> field</div>
+        <div class="term-line ok">Computer Engineering</div>
+        <div class="term-line"><span class="prompt">$</span> focus</div>
+        <div class="term-line">embedded_systems / robotics / firmware</div>
+        <div class="term-line"><span class="prompt">$</span> stack</div>
+        <div class="term-line">ESP32 · Python · C/C++ · Sensors · Wi-Fi</div>
+        <div class="term-line"><span class="prompt">$</span> workflow</div>
+        <div class="term-line">prototype → test → debug → integrate</div>
+        <div class="term-line"><span class="prompt">$</span> status</div>
+        <div class="term-line ok">seeking Summer 2027 internship</div>
+        <div class="term-line dim">_</div>
       </div>
-      <div class="stats">
-        <div class="stat"><strong>3</strong><span>Featured Projects</span></div>
-        <div class="stat"><strong>HW + SW</strong><span>Main Focus</span></div>
-        <div class="stat"><strong>2027</strong><span>Internship Target</span></div>
-      </div>
-    </aside>
+    </div>
   </div>
 </header>
 
 <main>
 <section id="about">
   <div class="wrap">
-    <div class="section-head"><div><div class="section-label">About</div><h2 class="section-title">I learn by building.</h2></div></div>
+    <div class="section-head">
+      <div><div class="section-label mono">01 / about</div><h2 class="section-title">Engineering by building complete systems.</h2><p class="section-sub">My interests sit at the boundary between software and physical hardware.</p></div>
+    </div>
     <div class="about-grid">
       <div class="card about-copy">
-        <p>I am an undergraduate <strong>Computer Engineering student</strong> interested in the layer where code interacts directly with physical systems.</p>
-        <p>My strongest interests are <strong>embedded systems, firmware, robotics, sensors, wireless communication, and wearable devices</strong>. I enjoy taking a large idea, breaking it into hardware and software subsystems, prototyping each part, and debugging until the entire system works together.</p>
-        <p>For Summer 2027, I am looking for an engineering internship where I can contribute to real products while developing stronger skills in low-level programming, electronics, testing, and system integration.</p>
+        <p>I am an undergraduate <strong>Computer Engineering student</strong> focused on how code interacts with real devices.</p>
+        <p>I am most interested in <strong>embedded systems, firmware, robotics, sensors, wireless communication, and wearable technology</strong>. I like breaking a large system into subsystems, defining interfaces, building prototypes, and debugging integration problems.</p>
+        <p>For Summer 2027, I am looking for an internship where I can contribute to real engineering work while growing in low-level programming, electronics, test, validation, and system design.</p>
       </div>
       <div class="card">
-        <div class="focus-list">
-          <div class="focus"><div class="focus-icon">01</div><div><b>Embedded & Firmware</b><small>Microcontrollers, sensors, communication, device logic</small></div></div>
-          <div class="focus"><div class="focus-icon">02</div><div><b>Robotics & Automation</b><small>Movement, sensing, control, system testing</small></div></div>
-          <div class="focus"><div class="focus-icon">03</div><div><b>Wearable Technology</b><small>Human-centered devices combining hardware and software</small></div></div>
-          <div class="focus"><div class="focus-icon">04</div><div><b>Engineering Problem Solving</b><small>Prototype → test → debug → improve</small></div></div>
+        <div class="specs mono">
+          <div class="spec"><div class="k">Primary Area</div><div class="v">Embedded Systems</div></div>
+          <div class="spec"><div class="k">Secondary Area</div><div class="v">Robotics</div></div>
+          <div class="spec"><div class="k">Preferred Work</div><div class="v">Hardware + Software</div></div>
+          <div class="spec"><div class="k">Design Loop</div><div class="v">Build / Test / Debug</div></div>
+          <div class="spec"><div class="k">MCU Focus</div><div class="v">ESP32</div></div>
+          <div class="spec"><div class="k">Programming</div><div class="v">Python / C / C++</div></div>
         </div>
       </div>
     </div>
@@ -116,26 +204,47 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="projects">
   <div class="wrap">
     <div class="section-head">
-      <div><div class="section-label">Selected work</div><h2 class="section-title">Projects that show how I think.</h2><p class="section-sub">Click any project to open its technical details, responsibilities, and system approach.</p></div>
+      <div><div class="section-label mono">02 / projects</div><h2 class="section-title">Technical case studies.</h2><p class="section-sub">Each project is presented like a small engineering system: problem, architecture, implementation, and integration.</p></div>
     </div>
+
     <div class="projects">
       <article class="card project" onclick="openProject('glasses')" tabindex="0" onkeydown="if(event.key==='Enter')openProject('glasses')">
-        <span class="project-number">01</span><div class="project-top">⌐◉</div><div class="meta">Embedded • Wearable • AI Pipeline</div>
+        <div class="project-index">01</div>
+        <div class="project-top mono">
+          <div class="diagram">
+            <span class="node">MIC</span><span class="arrow">→</span><span class="node">ESP32</span><span class="arrow">→</span><span class="node">Wi-Fi</span><span class="arrow">→</span><span class="node">ASR/TTS</span>
+          </div>
+        </div>
+        <div class="meta mono">embedded_systems / wearable</div>
         <h3>Smart Translation Glasses</h3>
-        <p>A wearable system for capturing speech and visual text, translating it, and returning information through audio.</p>
-        <div class="project-footer"><span>View technical details</span><span class="arrow">→</span></div>
+        <p>Wearable translation system combining microphone input, camera/OCR, wireless transfer, translation, and audio output.</p>
+        <div class="project-footer"><span>Open Case Study</span><span class="mono">[ ENTER ]</span></div>
       </article>
+
       <article class="card project" onclick="openProject('car')" tabindex="0" onkeydown="if(event.key==='Enter')openProject('car')">
-        <span class="project-number">02</span><div class="project-top">⚙</div><div class="meta">Robotics • Sensors • Control</div>
+        <div class="project-index">02</div>
+        <div class="project-top mono">
+          <div class="diagram">
+            <span class="node">SENSOR</span><span class="arrow">→</span><span class="node">LOGIC</span><span class="arrow">→</span><span class="node">MOTOR</span><span class="arrow">→</span><span class="node">MOTION</span>
+          </div>
+        </div>
+        <div class="meta mono">robotics / control</div>
         <h3>Detective Robotic Car</h3>
-        <p>A mobile robotics project combining sensing, motor control, programming, and hardware-software debugging.</p>
-        <div class="project-footer"><span>View technical details</span><span class="arrow">→</span></div>
+        <p>Robotics project integrating sensing, movement, control logic, programming, and system-level debugging.</p>
+        <div class="project-footer"><span>Open Case Study</span><span class="mono">[ ENTER ]</span></div>
       </article>
+
       <article class="card project" onclick="openProject('python')" tabindex="0" onkeydown="if(event.key==='Enter')openProject('python')">
-        <span class="project-number">03</span><div class="project-top">{ }</div><div class="meta">Python • Engineering Computing</div>
+        <div class="project-index">03</div>
+        <div class="project-top mono">
+          <div class="diagram">
+            <span class="node">INPUT</span><span class="arrow">→</span><span class="node">FUNCTIONS</span><span class="arrow">→</span><span class="node">VALIDATION</span><span class="arrow">→</span><span class="node">OUTPUT</span>
+          </div>
+        </div>
+        <div class="meta mono">python / engineering_computing</div>
         <h3>Engineering Software Projects</h3>
-        <p>A set of engineering programs focused on numerical reasoning, file processing, validation, plotting, and reusable functions.</p>
-        <div class="project-footer"><span>View technical details</span><span class="arrow">→</span></div>
+        <p>Programming projects focused on numerical methods, file processing, validation, plotting, and reusable functions.</p>
+        <div class="project-footer"><span>Open Case Study</span><span class="mono">[ ENTER ]</span></div>
       </article>
     </div>
   </div>
@@ -143,23 +252,22 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section id="skills">
   <div class="wrap">
-    <div class="section-head"><div><div class="section-label">Capabilities</div><h2 class="section-title">Technical skills.</h2><p class="section-sub">A growing toolkit centered on computer engineering and hands-on prototyping.</p></div></div>
+    <div class="section-head"><div><div class="section-label mono">03 / technical_stack</div><h2 class="section-title">Engineering toolkit.</h2></div></div>
     <div class="skills-grid">
-      <div class="card skill-card"><h3>Programming</h3><ul><li>Python</li><li>C / C++ fundamentals</li><li>NumPy</li><li>Debugging & logic design</li></ul></div>
-      <div class="card skill-card"><h3>Embedded</h3><ul><li>ESP32</li><li>Microcontroller I/O</li><li>Sensor integration</li><li>Firmware concepts</li></ul></div>
-      <div class="card skill-card"><h3>Connectivity</h3><ul><li>Wi-Fi</li><li>Bluetooth</li><li>Device-to-host workflows</li><li>Data streaming concepts</li></ul></div>
-      <div class="card skill-card"><h3>Engineering</h3><ul><li>Circuit prototyping</li><li>System integration</li><li>Technical testing</li><li>Team collaboration</li></ul></div>
+      <div class="card skill-card"><h3>Embedded</h3><ul><li>ESP32</li><li>GPIO & device I/O</li><li>Sensor integration</li><li>Firmware concepts</li><li>System debugging</li></ul></div>
+      <div class="card skill-card"><h3>Programming</h3><ul><li>Python</li><li>C / C++ fundamentals</li><li>NumPy</li><li>File processing</li><li>Functions & validation</li></ul></div>
+      <div class="card skill-card"><h3>Hardware / Systems</h3><ul><li>Circuit prototyping</li><li>Wi-Fi / Bluetooth</li><li>Hardware-software integration</li><li>Testing & iteration</li><li>Robotics fundamentals</li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <div class="section-head"><div><div class="section-label">Experience</div><h2 class="section-title">Leadership & engineering work.</h2></div></div>
+    <div class="section-head"><div><div class="section-label mono">04 / experience</div><h2 class="section-title">Technical leadership & project work.</h2></div></div>
     <div class="timeline">
-      <div class="timeline-item"><div class="role">Technical Lead</div><div><h3>Smart Translation Glasses</h3><p>Helped define system architecture, coordinate subsystem development, support technical integration, and work on camera-related functionality and system testing.</p></div></div>
-      <div class="timeline-item"><div class="role">Engineering Teamwork</div><div><h3>Hardware / Software Projects</h3><p>Worked collaboratively on projects involving sensor inputs, programming, device behavior, debugging, and iterative prototyping.</p></div></div>
-      <div class="timeline-item"><div class="role">Current Development</div><div><h3>Embedded Systems & Computer Engineering</h3><p>Building deeper practical experience with microcontrollers, firmware, electronics, robotics, and hardware-software integration.</p></div></div>
+      <div class="timeline-item"><div class="role">TECHNICAL_LEAD</div><div><h3>Smart Translation Glasses</h3><p>Helped define the system architecture, coordinate subsystem development, support technical integration, and contribute to camera-related functionality and testing.</p></div></div>
+      <div class="timeline-item"><div class="role">PROJECT_TEAM</div><div><h3>Hardware / Software Integration</h3><p>Worked with teammates on projects involving sensing, programming, device behavior, troubleshooting, and iterative prototyping.</p></div></div>
+      <div class="timeline-item"><div class="role">CURRENT_FOCUS</div><div><h3>Embedded Systems & Computer Engineering</h3><p>Building deeper practical experience in microcontrollers, firmware, electronics, robotics, and real-world system integration.</p></div></div>
     </div>
   </div>
 </section>
@@ -167,78 +275,90 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="contact">
   <div class="wrap">
     <div class="contact-card">
-      <div class="section-label">Let's build something</div>
+      <div class="section-label mono">05 / contact</div>
       <h2>Seeking Summer 2027 engineering opportunities.</h2>
       <p>Interested in Computer Engineering, Embedded Systems, Firmware, Hardware, Robotics, Automation, and systems-oriented software roles.</p>
       <div class="buttons" style="justify-content:center">
-        <a class="btn primary" href="https://github.com/tuanhtuan026" target="_blank" rel="noopener">View GitHub ↗</a>
-        <a class="btn" href="#home">Back to top ↑</a>
+        <a class="btn primary" href="https://github.com/tuanhtuan026" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        <a class="btn" href="#home">Back to Top ↑</a>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 Tony Tu · Computer Engineering Portfolio</div></footer>
+<footer><div class="wrap mono">© 2026 Tony Tu // Computer Engineering Portfolio</div></footer>
 
 <div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">
   <div class="modal-box">
     <button class="close" onclick="closeProject()" aria-label="Close">×</button>
-    <div class="meta" id="modalMeta"></div><h2 id="modalTitle"></h2>
-    <p id="modalIntro"></p><div class="stack" id="modalTags"></div>
-    <h3>What I worked on</h3><ul id="modalWork"></ul>
-    <h3>Engineering focus</h3><p id="modalFocus"></p>
+    <div class="meta mono" id="modalMeta"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalIntro"></p>
+    <div class="stack" id="modalTags"></div>
+    <div class="case-study">
+      <div class="case-box"><h4 class="mono">Problem</h4><p id="modalProblem"></p></div>
+      <div class="case-box"><h4 class="mono">Architecture</h4><p id="modalArch"></p></div>
+      <div class="case-box"><h4 class="mono">My Contribution</h4><ul id="modalWork"></ul></div>
+      <div class="case-box"><h4 class="mono">Engineering Focus</h4><p id="modalFocus"></p></div>
+    </div>
   </div>
 </div>
 
 <script>
 const projectData={
 glasses:{
- meta:"Embedded Systems • Wearable Technology",
+ meta:"embedded_systems / wearable_technology",
  title:"Smart Translation Glasses",
  intro:"A wearable translation concept designed around microphone input, camera-based text capture, wireless processing, translation, and audio output.",
- tags:["ESP32","Microphone","Camera","Wi-Fi / Bluetooth","Speech Recognition","OCR","Translation","Text-to-Speech"],
+ tags:["ESP32","Microphone","Camera","Wi-Fi / Bluetooth","ASR","OCR","Translation","TTS"],
+ problem:"Create a wearable system that can capture spoken or visual language and return translated information with minimal interaction from the user.",
+ arch:"Microphone → ESP32 → wireless transfer → speech recognition → translation → TTS → speaker. Camera → OCR → translation → audio output.",
  work:[
-  "Helped define the end-to-end system architecture and split the project into hardware and software subsystems.",
-  "Worked on camera-related functionality and technical integration across the project.",
-  "Designed around microphone input, wireless transfer, translation processing, and audio output.",
-  "Explored an English ↔ Vietnamese workflow using speech recognition, translation, and text-to-speech.",
-  "Supported team coordination, subsystem checking, and integration planning."
+  "Helped define the end-to-end system architecture and break the system into subsystems.",
+  "Worked on camera-related functionality and integration planning.",
+  "Supported communication between microphone, camera, wireless, translation, and output components.",
+  "Helped coordinate technical tasks and subsystem testing."
  ],
- focus:"The main challenge is not one individual component; it is making several components communicate reliably as one wearable system. The project develops practical skills in interfaces, embedded design decisions, latency, modularity, and system debugging."
+ focus:"System integration, interface definition, latency, embedded design decisions, debugging, and coordinating multiple hardware/software components into one working pipeline."
 },
 car:{
- meta:"Robotics • Sensors • Motor Control",
+ meta:"robotics / sensing / control",
  title:"Detective Robotic Car",
- intro:"A mobile robot project built around sensing, movement, control logic, and hardware-software interaction.",
+ intro:"A mobile robotics project centered on sensing, movement, control logic, and hardware-software interaction.",
  tags:["Robotics","Sensors","Motors","Control Logic","Programming","Testing"],
+ problem:"Build a mobile system that can respond to environmental input and convert software decisions into physical movement.",
+ arch:"Sensors → input logic → control decisions → motor commands → physical motion → test and adjust.",
  work:[
-  "Worked with a robotic platform that combines sensing and movement.",
-  "Applied program logic to control behavior and respond to inputs.",
-  "Integrated hardware components and tested interaction between sensors, code, and motors.",
-  "Practiced troubleshooting when physical behavior did not match expected software behavior."
+  "Integrated sensors, control logic, and motor behavior.",
+  "Applied program logic to movement and response behavior.",
+  "Tested hardware/software interaction and debugged unexpected physical behavior."
  ],
- focus:"This project emphasizes the core computer-engineering loop: read the physical world, process information in software, and generate a physical output through actuators."
+ focus:"Closed-loop engineering thinking: sense the environment, process information, generate an output, observe behavior, and refine the implementation."
 },
 python:{
- meta:"Python • Engineering Computing",
+ meta:"python / engineering_computing",
  title:"Engineering Software Projects",
  intro:"A collection of programming projects used to develop computational problem solving and reliable program structure.",
  tags:["Python","Functions","Files","NumPy","Plotting","Validation","Numerical Methods"],
+ problem:"Build reliable engineering programs that transform input data into correct, testable outputs.",
+ arch:"Input → validation → functions/logic → computation → output/visualization.",
  work:[
-  "Built programs for file input and structured data processing.",
-  "Implemented functions, loops, conditionals, tolerance-based decisions, and validation logic.",
-  "Worked on Roman numeral conversion, passport validation, numerical root finding, plotting, and statistics.",
-  "Practiced debugging edge cases and writing code with clearer reusable components."
+  "Built file-processing and structured data workflows.",
+  "Implemented loops, conditionals, functions, tolerance-based decisions, and validation.",
+  "Worked on Roman numeral conversion, passport validation, root finding, plotting, and statistics.",
+  "Practiced debugging edge cases and improving code organization."
  ],
- focus:"These projects build the software foundation needed for embedded and engineering work: precise logic, data handling, numerical reasoning, testing, and debugging."
+ focus:"Software foundations for engineering: precise logic, data handling, numerical reasoning, reusable functions, testing, and debugging."
 }};
 function openProject(key){
  const p=projectData[key];
  document.getElementById("modalMeta").textContent=p.meta;
  document.getElementById("modalTitle").textContent=p.title;
  document.getElementById("modalIntro").textContent=p.intro;
- document.getElementById("modalTags").innerHTML=p.tags.map(x=>'<span class="tag">'+x+'</span>').join("");
+ document.getElementById("modalTags").innerHTML=p.tags.map(x=>'<span class="tag mono">'+x+'</span>').join("");
+ document.getElementById("modalProblem").textContent=p.problem;
+ document.getElementById("modalArch").textContent=p.arch;
  document.getElementById("modalWork").innerHTML=p.work.map(x=>"<li>"+x+"</li>").join("");
  document.getElementById("modalFocus").textContent=p.focus;
  document.getElementById("projectModal").classList.add("open");
