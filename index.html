@@ -111,6 +111,42 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:#70869a;font-s
 .timeline .step{transition:.2s}.timeline .step:hover{transform:translateX(5px)}
 .owner{transition:.2s}.owner:hover{border-color:#315c76;background:#0c1a25}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* vivid project visuals */
+.project-visual{
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(rgba(75,220,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(75,220,255,.025) 1px,transparent 1px),
+    #08131c;
+  background-size:24px 24px,24px 24px,auto;
+  padding:18px 24px;
+}
+.project-visual svg{width:100%;height:280px;display:block}
+.svg-label{font:700 12px "SFMono-Regular",Consolas,monospace;fill:#8fb5c9;letter-spacing:.08em}
+.svg-cyan{stroke:#4bdcff;fill:none;stroke-width:3}
+.svg-green{stroke:#6be4ad;fill:none;stroke-width:3}
+.svg-line{stroke:#28485f;fill:none;stroke-width:2}
+.svg-panel{fill:#0b1b27;stroke:#2a526c;stroke-width:2}
+.svg-glass{fill:rgba(75,220,255,.08);stroke:#4bdcff;stroke-width:3}
+.svg-node{fill:#0b1924;stroke:#315a72;stroke-width:2}
+.flow-dot{fill:#4bdcff;filter:drop-shadow(0 0 6px #4bdcff)}
+.scan-beam{fill:rgba(75,220,255,.13);animation:scanBeam 2.8s ease-in-out infinite}
+@keyframes scanBeam{0%,100%{transform:translateX(-30px);opacity:.25}50%{transform:translateX(70px);opacity:.9}}
+.data-dot{animation:dataTravel 3s linear infinite}
+.data-dot.d2{animation-delay:.8s}.data-dot.d3{animation-delay:1.5s}
+@keyframes dataTravel{0%{offset-distance:0%}100%{offset-distance:100%}}
+.car-body{animation:carBob 1.8s ease-in-out infinite;transform-origin:center}
+@keyframes carBob{50%{transform:translateY(-4px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:wheelSpin 1.2s linear infinite}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+.radar{animation:radarPulse 2s ease-out infinite;transform-origin:center}
+.radar.r2{animation-delay:.65s}.radar.r3{animation-delay:1.3s}
+@keyframes radarPulse{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.signal-pulse{stroke-dasharray:8 12;animation:dashFlow 1.4s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-40}}
+.visual-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:8px;color:#7f94a8;font-size:.75rem}
+@media(max-width:700px){.project-visual svg{height:210px}}
 </style>
 </head>
 <body>
@@ -187,6 +223,62 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:#70869a;font-s
     <div class="status mono">ACTIVE DEVELOPMENT</div>
   </div>
 
+  
+  <div class="project-visual">
+    <svg viewBox="0 0 900 280" role="img" aria-label="Animated translation glasses system diagram">
+      <defs>
+        <path id="audioPath" d="M180 145 C270 145 300 70 390 70 S550 70 625 120" />
+        <path id="visionPath" d="M215 170 C300 210 400 220 500 190 S650 180 730 150" />
+      </defs>
+
+      <text x="24" y="26" class="svg-label">LIVE SYSTEM VISUAL // SMART TRANSLATION GLASSES</text>
+
+      <g transform="translate(70 78)">
+        <path d="M25 55 Q70 10 150 55" class="svg-cyan"/>
+        <rect x="0" y="35" rx="14" width="92" height="64" class="svg-glass"/>
+        <rect x="105" y="35" rx="14" width="92" height="64" class="svg-glass"/>
+        <line x1="92" y1="66" x2="105" y2="66" class="svg-cyan"/>
+        <line x1="-34" y1="42" x2="0" y2="55" class="svg-line"/>
+        <line x1="197" y1="55" x2="235" y2="43" class="svg-line"/>
+        <circle cx="178" cy="51" r="8" fill="#6be4ad"/>
+        <circle cx="178" cy="51" r="15" class="radar svg-green"/>
+        <circle cx="178" cy="51" r="25" class="radar r2 svg-green"/>
+        <rect x="62" y="103" width="76" height="26" rx="6" class="svg-node"/>
+        <text x="79" y="121" class="svg-label">ESP32</text>
+      </g>
+
+      <g>
+        <rect x="355" y="42" width="128" height="55" rx="8" class="svg-panel"/>
+        <text x="384" y="66" class="svg-label">SPEECH / ASR</text>
+        <text x="393" y="84" class="svg-label">EN ↔ VI</text>
+
+        <rect x="530" y="104" width="135" height="55" rx="8" class="svg-panel"/>
+        <text x="557" y="128" class="svg-label">TRANSLATION</text>
+        <text x="577" y="146" class="svg-label">ENGINE</text>
+
+        <rect x="705" y="126" width="130" height="58" rx="8" class="svg-panel"/>
+        <text x="745" y="151" class="svg-label">TTS</text>
+        <text x="731" y="169" class="svg-label">AUDIO OUT</text>
+
+        <rect x="365" y="194" width="120" height="50" rx="8" class="svg-panel"/>
+        <text x="400" y="224" class="svg-label">OCR</text>
+      </g>
+
+      <path d="M210 145 C280 145 300 70 355 70" class="svg-cyan signal-pulse"/>
+      <path d="M483 70 C535 70 535 115 530 132" class="svg-cyan signal-pulse"/>
+      <path d="M665 132 C690 132 700 150 705 154" class="svg-green signal-pulse"/>
+      <path d="M215 170 C290 205 330 219 365 219" class="svg-green signal-pulse"/>
+      <path d="M485 219 C580 219 630 180 705 164" class="svg-green signal-pulse"/>
+
+      <circle r="6" class="flow-dot data-dot" style="offset-path:path('M210 145 C280 145 300 70 355 70')"/>
+      <circle r="6" class="flow-dot data-dot d2" style="offset-path:path('M483 70 C535 70 535 115 530 132')"/>
+      <circle r="6" class="flow-dot data-dot d3" style="offset-path:path('M665 132 C690 132 700 150 705 154')"/>
+
+      <rect x="70" y="50" width="35" height="150" class="scan-beam"/>
+    </svg>
+    <div class="visual-caption mono"><span>ANIMATED DATA FLOW</span><span>MIC + CAMERA → ESP32 → TRANSLATION → AUDIO</span></div>
+  </div>
+
   <div class="project-summary">
     <div class="project-story">
       <h4 class="subhead mono">Project Goal</h4>
@@ -250,6 +342,48 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:#70869a;font-s
     <div class="project-id mono">PROJECT_02</div>
     <div class="project-name"><h3>Detective Robotic Car</h3><p>Mobile robotics and sensing project</p></div>
     <div class="status mono">ROBOTICS</div>
+  </div>
+
+
+  <div class="project-visual">
+    <svg viewBox="0 0 900 280" role="img" aria-label="Animated robot car sensing diagram">
+      <text x="24" y="26" class="svg-label">LIVE SYSTEM VISUAL // DETECTIVE ROBOTIC CAR</text>
+
+      <g class="car-body" transform="translate(270 118)">
+        <rect x="0" y="15" width="180" height="70" rx="12" class="svg-panel"/>
+        <rect x="38" y="-22" width="96" height="48" rx="8" class="svg-node"/>
+        <circle cx="48" cy="93" r="26" fill="#09131c" stroke="#315a72" stroke-width="5" class="wheel"/>
+        <circle cx="137" cy="93" r="26" fill="#09131c" stroke="#315a72" stroke-width="5" class="wheel"/>
+        <circle cx="48" cy="93" r="7" fill="#4bdcff"/>
+        <circle cx="137" cy="93" r="7" fill="#4bdcff"/>
+        <circle cx="12" cy="50" r="7" fill="#6be4ad"/>
+        <circle cx="168" cy="50" r="7" fill="#6be4ad"/>
+        <text x="57" y="49" class="svg-label">MCU / CTRL</text>
+      </g>
+
+      <g transform="translate(150 150)">
+        <path d="M0 0 L95 -40" class="svg-green signal-pulse"/>
+        <circle cx="0" cy="0" r="18" class="radar svg-green"/>
+        <circle cx="0" cy="0" r="32" class="radar r2 svg-green"/>
+        <circle cx="0" cy="0" r="46" class="radar r3 svg-green"/>
+        <text x="-35" y="70" class="svg-label">SENSOR FIELD</text>
+      </g>
+
+      <g>
+        <rect x="540" y="80" width="130" height="52" rx="8" class="svg-panel"/>
+        <text x="565" y="112" class="svg-label">CONTROL LOGIC</text>
+        <rect x="710" y="80" width="130" height="52" rx="8" class="svg-panel"/>
+        <text x="735" y="112" class="svg-label">MOTOR CMD</text>
+        <path d="M450 150 C500 150 520 108 540 108" class="svg-cyan signal-pulse"/>
+        <path d="M670 106 L710 106" class="svg-cyan signal-pulse"/>
+      </g>
+
+      <circle r="6" class="flow-dot data-dot" style="offset-path:path('M450 150 C500 150 520 108 540 108')"/>
+      <circle r="6" class="flow-dot data-dot d2" style="offset-path:path('M670 106 L710 106')"/>
+
+      <path d="M70 225 H840" class="svg-line" stroke-dasharray="12 12"/>
+    </svg>
+    <div class="visual-caption mono"><span>ANIMATED ROBOTICS FLOW</span><span>SENSORS → CONTROL LOGIC → MOTOR OUTPUT</span></div>
   </div>
 
   <div class="project-summary">
