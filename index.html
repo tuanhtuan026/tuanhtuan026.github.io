@@ -237,9 +237,118 @@ nav{padding-block:14px}.hero{padding-block:12px 20px}
 .profile-stats b{display:block;font:400 1.25rem var(--pixel);margin-top:2px}
 @media(max-width:820px){.engineering-strip{grid-template-columns:1fr}.profile-stats{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.arch-panel::after,.archarrow{animation:none}}
+
+/* merged effects layer */
+.fx-scan{
+  position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:linear-gradient(180deg,transparent,rgba(75,220,255,.028),transparent);
+  transform:translateY(-100%);animation:globalScan 8s linear infinite;
+  mix-blend-mode:screen;
+}
+@keyframes globalScan{to{transform:translateY(100%)}}
+
+.top,.project,.contact,.stage,.skill{
+  position:relative;
+}
+.project::before,.contact::before,.stage::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;opacity:.45;
+  background:
+    linear-gradient(90deg,var(--gold),transparent 18%,transparent 82%,var(--gold)) top/100% 1px no-repeat,
+    linear-gradient(90deg,var(--gold),transparent 18%,transparent 82%,var(--gold)) bottom/100% 1px no-repeat;
+}
+.project:hover{
+  transform:translateY(-3px);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.stage{
+  box-shadow:0 0 0 1px rgba(75,220,255,.08),0 18px 50px rgba(0,0,0,.24);
+}
+.stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0,
+    rgba(255,255,255,0) 3px,
+    rgba(75,220,255,.018) 4px
+  );
+}
+.path li.on{
+  box-shadow:0 0 0 1px rgba(75,220,255,.22),0 0 18px rgba(75,220,255,.12);
+}
+.path li.on::before{
+  box-shadow:0 0 14px rgba(75,220,255,.75);
+}
+.archnode{
+  overflow:hidden;
+}
+.archnode::after{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(75,220,255,.18),transparent);
+  animation:nodeSweep 3.4s linear infinite;
+}
+@keyframes nodeSweep{to{left:130%}}
+.engineering-strip>div{
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.engineering-strip>div:hover{
+  transform:translateY(-3px);
+  border-color:#2d6788;
+  background:#0b1a26;
+}
+.notes>div,.work li{
+  transition:transform .18s ease,border-color .18s ease;
+}
+.notes>div:hover,.work li:hover{
+  transform:translateX(4px);
+}
+.state{
+  position:relative;overflow:hidden;
+}
+.state::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(75,220,255,.22),transparent);
+  transform:translateX(-120%);animation:statePulse 3s ease-in-out infinite;
+}
+@keyframes statePulse{50%,100%{transform:translateX(120%)}}
+
+.pixel-glow{
+  filter:drop-shadow(0 0 6px rgba(75,220,255,.28));
+}
+.hero-orbit{
+  position:absolute;right:1.5%;top:8%;width:110px;height:110px;border:1px dashed rgba(75,220,255,.22);
+  border-radius:50%;pointer-events:none;animation:orbitSpin 16s linear infinite;
+}
+.hero-orbit::before,.hero-orbit::after{
+  content:"";position:absolute;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);
+}
+.hero-orbit::before{width:6px;height:6px;left:50%;top:-3px}
+.hero-orbit::after{width:4px;height:4px;left:10%;bottom:15%}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+
+.spark{
+  position:absolute;width:3px;height:3px;background:var(--gold);box-shadow:0 0 8px var(--gold);
+  animation:sparkFloat 5s ease-in-out infinite;pointer-events:none;
+}
+.spark.s1{right:12%;top:24%}.spark.s2{right:20%;top:58%;animation-delay:1.2s}.spark.s3{right:8%;top:76%;animation-delay:2.1s}
+@keyframes sparkFloat{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-12px);opacity:1}}
+
+.btn,.tool{
+  position:relative;overflow:hidden;
+}
+.btn::after,.tool::after{
+  content:"";position:absolute;top:0;left:-80%;width:40%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
+  transition:left .45s ease;
+}
+.btn:hover::after,.tool:hover::after{left:130%}
+
+@media(prefers-reduced-motion:reduce){
+  .fx-scan,.hero-orbit,.spark,.archnode::after,.state::after{animation:none!important}
+}
 </style>
 </head>
 <body>
+<div class="fx-scan" aria-hidden="true"></div>
 <a class="skip" href="#projects">Skip to projects</a>
 
 <div class="top">
@@ -253,7 +362,11 @@ nav{padding-block:14px}.hero{padding-block:12px 20px}
     </ul>
   </nav>
 
-  <header class="wrap hero">
+  <header class="wrap hero" style="position:relative">
+    <div class="hero-orbit" aria-hidden="true"></div>
+    <span class="spark s1" aria-hidden="true"></span>
+    <span class="spark s2" aria-hidden="true"></span>
+    <span class="spark s3" aria-hidden="true"></span>
     <div class="intro-row">
     <h1>I make hardware and software work as one system.</h1>
       <div>
@@ -278,7 +391,7 @@ nav{padding-block:14px}.hero{padding-block:12px 20px}
       </div>
 
       <div class="stage frame" id="stage" role="img" aria-label="">
-        <canvas id="scene" height="100"></canvas>
+        <canvas id="scene" class="pixel-glow" height="100"></canvas>
         <noscript><p>The glasses are designed to hear or read Vietnamese and play it back in English.</p></noscript>
         <div class="shop" id="shop" lang="vi" aria-hidden="true">PHỞ</div>
         <div class="sign" id="sign" lang="vi" aria-hidden="true">LỐI RA</div>
@@ -392,7 +505,7 @@ nav{padding-block:14px}.hero{padding-block:12px 20px}
         </div>
       </div>
       <div class="sim">
-      <div class="stage frame"><canvas id="car" height="64" aria-label="Pixel animation of a robot car sensing a crate and turning around"></canvas></div>
+      <div class="stage frame"><canvas id="car" class="pixel-glow" height="64" aria-label="Pixel animation of a robot car sensing a crate and turning around"></canvas></div>
       <div class="sim-bar"><button type="button" class="tool" id="crate">Drop a crate</button><span id="carState" aria-live="off">Driving</span></div>
       <figure class="loop">
         <ol aria-label="Control path">
@@ -438,7 +551,7 @@ nav{padding-block:14px}.hero{padding-block:12px 20px}
   </section>
 
   <section id="about" class="wrap about">
-    <div><h2>About me</h2><canvas id="avatar" width="16" height="24" aria-label="Pixel character wearing glasses"></canvas>
+    <div><h2>About me</h2><canvas id="avatar" class="pixel-glow" width="16" height="24" aria-label="Pixel character wearing glasses"></canvas>
       <div class="profile-stats">
         <div><span>FOCUS</span><b>Embedded</b></div>
         <div><span>SECONDARY</span><b>Robotics</b></div>
