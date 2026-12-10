@@ -407,7 +407,7 @@ section>h2::before{
 .hero-status{display:flex;align-items:center;gap:10px;color:var(--green);font:400 1.1rem var(--pixel);letter-spacing:.08em;margin-bottom:30px}
 .hero-status-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(107,228,173,.8);animation:statusGlow 2s ease-in-out infinite}
 @keyframes statusGlow{50%{box-shadow:0 0 22px rgba(107,228,173,1)}}
-.hero-big{font-family:var(--display)!important;font-size:clamp(4.4rem,7vw,7.7rem)!important;line-height:.96!important;letter-spacing:-.065em!important;max-width:7.8ch!important;font-weight:750!important;margin:0!important}
+.hero-big{font-family:var(--display)!important;font-size:clamp(3.9rem,6.2vw,6.7rem)!important;line-height:.96!important;letter-spacing:-.065em!important;max-width:7.8ch!important;font-weight:750!important;margin:0!important}
 .hero-big span{color:#58d7f4}
 .hero-desc{margin-top:34px!important;font-size:clamp(1.05rem,1.55vw,1.35rem)!important;color:#9eb2c6!important;max-width:39ch!important}
 .hero-actions{margin-top:22px!important}
@@ -454,7 +454,7 @@ radial-gradient(circle at 52% 48%,rgba(75,220,255,.09),transparent 28%),#08131c;
 /* final placement: interactive glasses demo belongs inside the project */
 .project-demo-label{
   display:flex;justify-content:space-between;align-items:end;gap:16px;
-  margin:30px 0 12px;padding-top:22px;border-top:1px solid var(--rule);
+  margin:22px 0 12px;padding-top:22px;border-top:1px solid var(--rule);
   font:400 1.25rem var(--pixel);color:var(--gold);
 }
 .project-demo-label small{
@@ -561,38 +561,7 @@ radial-gradient(circle at 52% 48%,rgba(75,220,255,.09),transparent 28%),#08131c;
         <span class="state">In development</span>
       </header>
       <p class="summary">A wearable that captures spoken language and printed text, translates between English and Vietnamese, and plays the result as audio with minimal interaction.</p>
-      <dl class="meta">
-        <div><dt>My role</dt><dd>Technical Lead</dd></div>
-        <div><dt>I own</dt><dd>Camera and integration</dd></div>
-        <div><dt>Platform</dt><dd>ESP32</dd></div>
-        <div><dt>Connectivity</dt><dd>Wi-Fi and Bluetooth</dd></div>
-      </dl>
-      <div class="engineering-strip">
-        <div><span>Role</span><strong>Technical Lead</strong></div>
-        <div><span>Ownership</span><strong>Camera / OCR / Integration</strong></div>
-        <div><span>Current stage</span><strong>Subsystem → Prototype</strong></div>
-      </div>
-      <div class="ownership-banner"><strong>What I personally drive:</strong> overall system architecture, camera/OCR direction, subsystem compatibility, and technical coordination across the team.</div>
-      <div class="arch-panel">
-        <h4>Engineering architecture</h4>
-        <div class="archline">
-          <span class="archnode">MIC</span><span class="archarrow">→</span>
-          <span class="archnode">ESP32</span><span class="archarrow">→</span>
-          <span class="archnode">Wi-Fi</span><span class="archarrow">→</span>
-          <span class="archnode">ASR</span><span class="archarrow">→</span>
-          <span class="archnode">TRANSLATE</span><span class="archarrow">→</span>
-          <span class="archnode">TTS</span><span class="archarrow">→</span>
-          <span class="archnode">SPEAKER</span>
-        </div>
-        <div class="archline" style="margin-top:10px">
-          <span class="archnode lead">CAMERA</span><span class="archarrow">→</span>
-          <span class="archnode lead">OCR</span><span class="archarrow">→</span>
-          <span class="archnode">TRANSLATE</span><span class="archarrow">→</span>
-          <span class="archnode">AUDIO OUT</span>
-        </div>
-      </div>
-      
-      <div class="project-demo-label">
+<div class="project-demo-label">
         <span>INTERACTIVE PROJECT DEMO</span>
         <small>Try speech input or camera/OCR mode</small>
       </div>
@@ -630,6 +599,39 @@ radial-gradient(circle at 52% 48%,rgba(75,220,255,.09),transparent 28%),#08131c;
       <div class="actions"><button type="button" class="tool" id="pause" aria-pressed="false">Pause animation</button></div>
     </div>
 
+      
+
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Technical Lead</dd></div>
+        <div><dt>I own</dt><dd>Camera and integration</dd></div>
+        <div><dt>Platform</dt><dd>ESP32</dd></div>
+        <div><dt>Connectivity</dt><dd>Wi-Fi and Bluetooth</dd></div>
+      </dl>
+      <div class="engineering-strip">
+        <div><span>Role</span><strong>Technical Lead</strong></div>
+        <div><span>Ownership</span><strong>Camera / OCR / Integration</strong></div>
+        <div><span>Current stage</span><strong>Subsystem → Prototype</strong></div>
+      </div>
+      <div class="ownership-banner"><strong>What I personally drive:</strong> overall system architecture, camera/OCR direction, subsystem compatibility, and technical coordination across the team.</div>
+      <div class="arch-panel">
+        <h4>Engineering architecture</h4>
+        <div class="archline">
+          <span class="archnode">MIC</span><span class="archarrow">→</span>
+          <span class="archnode">ESP32</span><span class="archarrow">→</span>
+          <span class="archnode">Wi-Fi</span><span class="archarrow">→</span>
+          <span class="archnode">ASR</span><span class="archarrow">→</span>
+          <span class="archnode">TRANSLATE</span><span class="archarrow">→</span>
+          <span class="archnode">TTS</span><span class="archarrow">→</span>
+          <span class="archnode">SPEAKER</span>
+        </div>
+        <div class="archline" style="margin-top:10px">
+          <span class="archnode lead">CAMERA</span><span class="archarrow">→</span>
+          <span class="archnode lead">OCR</span><span class="archarrow">→</span>
+          <span class="archnode">TRANSLATE</span><span class="archarrow">→</span>
+          <span class="archnode">AUDIO OUT</span>
+        </div>
+      </div>
+      
       <div class="cols">
         <div>
           <h4>What I do</h4>
