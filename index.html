@@ -64,6 +64,53 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:#70869a;font-s
 .project-top{grid-template-columns:1fr}.insight-row{grid-template-columns:1fr}.insight{border-right:0;border-bottom:1px solid var(--line)}.insight:last-child{border-bottom:0}
 .skills{grid-template-columns:1fr}.sec-head{grid-template-columns:1fr}.navlinks{display:none}.mobile{display:block}.modal-grid{grid-template-columns:1fr}
 }
+
+/* --- animated engineering visual layer --- */
+.visual-stage{
+  position:relative;min-height:360px;overflow:hidden;border:1px solid var(--line);
+  border-radius:12px;background:
+    linear-gradient(rgba(75,220,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(75,220,255,.028) 1px,transparent 1px),
+    radial-gradient(circle at 55% 42%,rgba(75,220,255,.10),transparent 30%),
+    #07131d;background-size:24px 24px,24px 24px,auto,auto;
+}
+.visual-stage:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(75,220,255,.035),transparent);
+  transform:translateY(-100%);animation:scan 7s linear infinite;
+}
+@keyframes scan{to{transform:translateY(100%)}}
+.blueprint-frame{position:absolute;inset:16px;border:1px solid rgba(75,220,255,.16);clip-path:polygon(0 0,28% 0,28% 1px,72% 1px,72% 0,100% 0,100% 100%,72% 100%,72% calc(100% - 1px),28% calc(100% - 1px),28% 100%,0 100%)}
+.hud-label{position:absolute;font:700 .68rem "SFMono-Regular",Consolas,monospace;color:#6f91a8;letter-spacing:.08em}
+.hud-label.tl{left:26px;top:22px}.hud-label.tr{right:26px;top:22px}.hud-label.bl{left:26px;bottom:22px}.hud-label.br{right:26px;bottom:22px}
+.pixel-bot{position:absolute;left:50%;top:51%;width:116px;height:140px;transform:translate(-50%,-50%);animation:botFloat 3.4s ease-in-out infinite}
+@keyframes botFloat{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-9px)}}
+.bot-head{position:absolute;left:22px;top:9px;width:72px;height:58px;background:#d8f4ff;border:5px solid #143249;box-shadow:inset 0 -10px 0 #9ed9eb}
+.bot-face{position:absolute;left:10px;top:15px;width:42px;height:22px;background:#08141d;border:3px solid #1a4e67}
+.eye{position:absolute;top:5px;width:6px;height:6px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 4.6s infinite}
+.eye.l{left:7px}.eye.r{right:7px}
+@keyframes blink{0%,46%,50%,100%{height:6px}48%{height:1px}}
+.antenna{position:absolute;left:52px;top:-7px;width:4px;height:18px;background:#143249}.antenna:after{content:"";position:absolute;left:-4px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(107,228,173,.7)}
+.bot-body{position:absolute;left:14px;top:66px;width:88px;height:55px;background:#18384c;border:5px solid #0d2637;box-shadow:inset 0 0 0 3px #295e78}
+.bot-core{position:absolute;left:31px;top:17px;width:18px;height:18px;border:3px solid var(--cyan);animation:core 1.7s ease-in-out infinite}
+@keyframes core{50%{box-shadow:0 0 18px rgba(75,220,255,.85);background:rgba(75,220,255,.16)}}
+.arm,.leg{position:absolute;background:#234d64;border:4px solid #102b3d}
+.arm{top:73px;width:15px;height:45px}.arm.l{left:0;transform:rotate(8deg)}.arm.r{right:0;transform:rotate(-8deg)}
+.leg{top:116px;width:22px;height:24px}.leg.l{left:27px}.leg.r{right:27px}
+.signal{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.5;transform-origin:left center}
+.signal.s1{left:5%;top:35%;width:32%;transform:rotate(9deg)}.signal.s2{right:7%;top:62%;width:30%;transform:rotate(-11deg)}.signal.s3{left:12%;bottom:24%;width:25%;transform:rotate(-6deg)}
+.signal:after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulseMove 2.4s linear infinite}
+.signal.s2:after{animation-delay:.7s}.signal.s3:after{animation-delay:1.2s}
+@keyframes pulseMove{from{left:0}to{left:100%}}
+.float-chip{position:absolute;padding:8px 10px;border:1px solid rgba(75,220,255,.22);background:rgba(8,22,33,.88);font:700 .67rem "SFMono-Regular",Consolas,monospace;color:#bfefff;border-radius:6px;animation:chipFloat 4s ease-in-out infinite}
+.float-chip.c1{left:9%;top:19%}.float-chip.c2{right:9%;top:27%;animation-delay:.8s}.float-chip.c3{left:13%;bottom:18%;animation-delay:1.5s}.float-chip.c4{right:10%;bottom:16%;animation-delay:2.2s}
+@keyframes chipFloat{50%{transform:translateY(-6px)}}
+.project .node{position:relative;overflow:hidden}
+.project .node:after{content:"";position:absolute;left:-60%;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(75,220,255,.20),transparent);animation:nodeScan 3.6s linear infinite}
+@keyframes nodeScan{to{left:130%}}
+.timeline .step{transition:.2s}.timeline .step:hover{transform:translateX(5px)}
+.owner{transition:.2s}.owner:hover{border-color:#315c76;background:#0c1a25}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -78,6 +125,23 @@ footer{padding:28px 0 44px;border-top:1px solid var(--line);color:#70869a;font-s
     <div class="cta"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn" href="https://github.com/tuanhtuan026" target="_blank">GitHub ↗</a></div>
   </div>
   <aside class="profile mono">
+    <div class="visual-stage">
+      <div class="blueprint-frame"></div>
+      <div class="hud-label tl">SYS_VISUAL / 01</div>
+      <div class="hud-label tr">LIVE SIGNAL</div>
+      <div class="hud-label bl">EMBEDDED_NODE</div>
+      <div class="hud-label br">TONY.TU</div>
+      <div class="signal s1"></div><div class="signal s2"></div><div class="signal s3"></div>
+      <div class="float-chip c1">ESP32</div><div class="float-chip c2">CAMERA</div><div class="float-chip c3">SENSOR</div><div class="float-chip c4">Wi-Fi</div>
+      <div class="pixel-bot" aria-hidden="true">
+        <div class="antenna"></div>
+        <div class="bot-head"><div class="bot-face"><span class="eye l"></span><span class="eye r"></span></div></div>
+        <div class="arm l"></div><div class="arm r"></div>
+        <div class="bot-body"><div class="bot-core"></div></div>
+        <div class="leg l"></div><div class="leg r"></div>
+      </div>
+    </div>
+    <div style="height:12px"></div>
     <div class="profile-head">engineer_profile.cfg</div>
     <div class="profile-body">
       <div class="kv"><div class="k">FIELD</div><div class="v">Computer Engineering</div></div>
